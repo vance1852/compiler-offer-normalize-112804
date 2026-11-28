@@ -1,0 +1,79 @@
+{
+  "rules": {
+    "orig": [
+      "hold",
+      "choose",
+      "redeem"
+    ],
+    "rewrite": [
+      "choose",
+      "hold",
+      "redeem"
+    ]
+  },
+  "ends": {
+    "kiosk": [
+      "redeem"
+    ],
+    "desk": [
+      "choose",
+      "hold",
+      "cancel",
+      "redeem"
+    ]
+  },
+  "cases": [
+    {
+      "id": "P1",
+      "eligible": [
+        "lake",
+        "museum"
+      ],
+      "initial": 1,
+      "actions": [
+        "hold",
+        "choose lake",
+        "cancel",
+        "choose museum"
+      ],
+      "new_actions": [
+        "choose museum",
+        "redeem",
+        "cancel"
+      ]
+    },
+    {
+      "id": "P2",
+      "eligible": [
+        "lake"
+      ],
+      "initial": 1,
+      "actions": [
+        "choose lake",
+        "redeem"
+      ]
+    }
+  ],
+  "receipts": [
+    [
+      "P1",
+      "hold",
+      "uncertain"
+    ],
+    [
+      "P1",
+      "offline_redeem",
+      "request"
+    ],
+    [
+      "P2",
+      "redeem",
+      "confirmed"
+    ]
+  ],
+  "author_rewrite": {
+    "intent": "commute",
+    "condition": "single_choice",
+    "source_revision": "r2"
+  }
+}

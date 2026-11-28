@@ -1,0 +1,6 @@
+plan daypass
+allow lake, museum if match_pass
+hold one from daypass until chosen
+redeem chosen cost 0
+cancel hold -> refund daypass
+candidate commute choose, hold
